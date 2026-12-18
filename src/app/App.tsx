@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { landingContent } from '../content/landing'
 import { AppPreviewSection } from '../components/landing/AppPreviewSection'
 import { FeaturesSection } from '../components/landing/FeaturesSection'
@@ -35,6 +36,8 @@ export function App() {
         <FinalCtaSection />
       </main>
       <Footer />
+      {/* Vercel Web Analytics: просмотры страниц, без cookies; данные — в дашборде проекта на Vercel */}
+      <Analytics />
     </>
   )
 }

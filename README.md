@@ -20,7 +20,7 @@ npm run lint      # oxlint
 
 ## Аналитика
 
-Сторонних трекеров нет. `src/services/analytics.ts` отправляет DOM-событие `nutrios:analytics` на `window`. События: `hero_cta_click`, `nav_link_click`, `feature_section_view`, `app_preview_view`, `waitlist_form_submit`, `waitlist_form_success`, `waitlist_form_error`. Email и другие персональные данные в события не попадают.
+Подключена [Vercel Web Analytics](https://vercel.com/docs/analytics) (`@vercel/analytics`, без cookies): компонент `<Analytics />` в `App.tsx` собирает просмотры страниц. Чтобы данные пошли, включите Analytics в дашборде проекта на Vercel и задеплойте. `src/services/analytics.ts` отправляет DOM-событие `nutrios:analytics` на `window` и дублирует его в Vercel как custom event (custom events видны только на Pro/Enterprise). События: `hero_cta_click`, `nav_link_click`, `feature_section_view`, `app_preview_view`, `waitlist_form_submit`, `waitlist_form_success`, `waitlist_form_error`. Email и другие персональные данные в события не попадают.
 
 ## Что нужно до релиза
 
