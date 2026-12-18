@@ -1,0 +1,78 @@
+/* Дополнения к моменту pinned-chapters: заметка о концепте и номера шагов */
+.how__note {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.how__num {
+  margin-right: var(--space-3);
+  color: var(--color-green);
+}
+
+#how-it-works .mo-pc__step h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+#how-it-works .mo-pc__step p {
+  margin: 0;
+  color: var(--color-body);
+}
+
+#how-it-works .mo-pc__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#how-it-works .mo-pc__visual--lit {
+  border-radius: var(--radius-lg);
+}
+
+/* В живом режиме экран шага крупнее: он один на всю правую колонку */
+#how-it-works.is-live .step-screen {
+  width: min(100%, 460px);
+}
+
+/* На телефоне экраны шагов мельче и по высоте содержимого, заметка — только бейдж */
+@media (max-width: 639px) {
+  #how-it-works .mo-pc__visual--lit {
+    aspect-ratio: auto;
+    padding: 0;
+    background: none;
+  }
+
+  #how-it-works .step-screen {
+    width: 100%;
+    zoom: 0.8;
+    box-shadow: none;
+  }
+
+  #how-it-works .step-screen .app-window__chrome {
+    display: none;
+  }
+
+  /* Бейдж «Так будет устроен продукт» остаётся; поясняющая фраза — только на больших экранах */
+  .how__note-text {
+    display: none;
+  }
+
+  #how-it-works .mo-pc__steps {
+    gap: var(--space-4);
+  }
+}
+
+/* Статичный режим на телефоне — ровно два экрана (правило момента задаёт height: auto) */
+@media (max-width: 639px) {
+  main > #how-it-works:not(.is-live) {
+    min-height: 200svh;
+  }
+}

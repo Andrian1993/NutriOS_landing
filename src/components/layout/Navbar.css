@@ -1,0 +1,188 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  background: rgb(244 246 242 / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: var(--header-h);
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.navbar__nav {
+  display: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.navbar__link:hover {
+  color: var(--color-green);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Кнопка записи видна в шапке с 360px; на телефонах — с короткой подписью.
+   Уже 360px ей не хватает места рядом с логотипом и меню — она остаётся в панели меню. */
+.navbar__cta,
+.navbar__cta-full {
+  display: none;
+}
+
+.navbar__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-forest);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.navbar__toggle:hover {
+  border-color: var(--color-muted);
+  background: var(--color-sage-wash);
+}
+
+/* Мобильная панель. Позиционирована абсолютно, чтобы её открытие/закрытие
+   не сдвигало документ (иначе прокрутка к якорю «промахивается»). */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  /* Прокрутка длинного меню не передаётся странице под ним */
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: var(--space-2) var(--pad-x) var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu__links {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  border-bottom: 1px solid var(--color-border-soft);
+  color: var(--color-forest);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.mobile-menu__link:hover {
+  color: var(--color-green);
+}
+
+.mobile-menu__links li:last-child .mobile-menu__link {
+  border-bottom: 0;
+}
+
+.mobile-menu__cta {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) {
+    animation: menu-in var(--dur-base) var(--ease) both;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 559px) {
+  .navbar__inner {
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 360px) {
+  .navbar__cta {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 560px) {
+  .navbar__cta-full {
+    display: inline;
+  }
+
+  .navbar__cta-short {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar__nav {
+    display: block;
+  }
+
+  .navbar__toggle,
+  .mobile-menu {
+    display: none !important;
+  }
+}

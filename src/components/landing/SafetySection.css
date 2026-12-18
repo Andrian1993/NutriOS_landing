@@ -1,0 +1,91 @@
+.safety__intro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+}
+
+.safety__intro > .section-heading {
+  margin-bottom: 0;
+}
+
+.safety__points {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety__points li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-forest);
+  font-size: 1.0625rem;
+}
+
+.safety__check {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-sage-tint);
+  color: var(--color-green);
+}
+
+.safety__check svg {
+  stroke-width: 3;
+}
+
+.safety__photo {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 1280px) {
+  .safety__photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Оговорки строками с тонкой линией сверху, без карточек */
+.safety__notes {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+}
+
+.safety-note {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.safety-note:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.safety-note__title {
+  margin: 0;
+  color: var(--color-forest);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.safety-note p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Оговорка про специалиста — тёплым акцентом слева */
+.safety-note:nth-child(2) .safety-note__title {
+  color: var(--color-accent-ink);
+}

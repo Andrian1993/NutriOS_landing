@@ -1,0 +1,813 @@
+/*
+ * Концепты интерфейса NutriOS: окно в hero, дашборд в «Внутри NutriOS»,
+ * фрагменты в карточках возможностей и экраны шагов. Всё статично, данные вымышленные.
+ */
+
+.hero-window p,
+.dashboard p,
+.dashboard dl,
+.dashboard dd,
+.frag p,
+.step-screen p {
+  margin: 0;
+}
+
+/* ───────── Общие элементы макета ───────── */
+
+.mock-muted {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.mock-muted.mono {
+  font-size: 0.75rem;
+}
+
+.mock-label {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mock-chip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-soft);
+  color: var(--color-forest);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.mock-chip.is-on {
+  background: var(--color-sage-tint);
+  color: var(--color-green-hover);
+  font-weight: 550;
+}
+
+.mock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.mock-card__title {
+  color: var(--color-forest);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ───────── Подсказка ассистента ───────── */
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--color-accent-wash);
+  color: var(--color-forest);
+}
+
+.insight-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.insight-card__text {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.insight-card__note {
+  color: var(--color-accent-note);
+  font-size: 0.6875rem;
+}
+
+/* ───────── Карточка приёма пищи ───────── */
+
+.meal-card {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.meal-card.is-done {
+  border-color: transparent;
+  background: var(--color-sage-wash);
+}
+
+.meal-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.meal-card__meta {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.meal-card__title {
+  color: var(--color-forest);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+
+.meal-card__done {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.meal-card__done svg,
+.meal-card__check svg {
+  stroke-width: 3;
+}
+
+.meal-card__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: 50%;
+}
+
+.is-done .meal-card__check {
+  border: 0;
+  background: var(--color-green);
+  color: #fff;
+}
+
+/* ───────── Окно в hero ───────── */
+
+.hero-window {
+  margin: 0;
+}
+
+.hero-window__body {
+  display: flex;
+}
+
+.hero-window__rail {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 10px;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  list-style: none;
+}
+
+.hero-window__rail li {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.hero-window__rail li.is-active {
+  background: var(--color-sage-tint);
+  color: var(--color-green);
+}
+
+.hero-window__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px;
+}
+
+@media (min-width: 1024px) {
+  .hero-window__main {
+    padding: 28px;
+  }
+
+  .hero-window .meal-card {
+    padding: 14px;
+  }
+
+  .hero-window__meals {
+    gap: 10px;
+  }
+}
+
+.hero-window__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.hero-window__title {
+  color: var(--color-forest);
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.hero-window__bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.hero-window__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-green);
+}
+
+.hero-window__grid {
+  display: grid;
+  gap: 14px;
+}
+
+.hero-window__meals {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-window__side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.hero-window__grocery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-body);
+  font-size: 0.8125rem;
+}
+
+.hero-window__grocery svg {
+  color: var(--color-green);
+}
+
+.hero-window__prefs {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.hero-window__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .hero-window__rail {
+    display: flex;
+  }
+
+  .hero-window__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+/* ───────── Дашборд «Внутри NutriOS» ───────── */
+
+.dashboard {
+  margin: 0;
+  box-shadow: var(--shadow-xl);
+}
+
+.dashboard__frame {
+  display: flex;
+}
+
+.dashboard__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.dashboard__greeting {
+  margin-top: 2px !important;
+  color: var(--color-forest);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.dashboard__grid {
+  display: grid;
+  align-items: start;
+  gap: 12px;
+}
+
+.dashboard__col {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Боковая панель */
+.preview-sidebar {
+  display: none;
+  flex: 0 0 172px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 10px;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.preview-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 8px 14px;
+  font-size: 0.9375rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.preview-sidebar__mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--color-green);
+  color: #fff;
+}
+
+.preview-sidebar__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  white-space: nowrap;
+  border-radius: 9px;
+  color: var(--color-body);
+  font-size: 0.8125rem;
+}
+
+.preview-sidebar__item.is-active {
+  background: var(--color-sage-tint);
+  color: var(--color-green-hover);
+  font-weight: 600;
+}
+
+.preview-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 8px 0;
+  font-size: 0.8125rem;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-forest);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Обзор дня */
+.daily-overview {
+  display: grid;
+  gap: 8px;
+}
+
+.daily-overview__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.daily-overview__stat {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.daily-overview__stat dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.daily-overview__stat dd {
+  display: grid;
+}
+
+.daily-overview__stat strong {
+  margin: 2px 0;
+  color: var(--color-forest);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.daily-overview__stat span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.daily-overview__stat.is-accent span {
+  color: var(--color-green);
+}
+
+/* План, дневник, профиль */
+.meal-plan__list,
+.journal__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journal__list li {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.journal__day {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.profile__rows {
+  display: grid;
+  gap: 6px;
+}
+
+.profile__rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+}
+
+.profile__rows dt {
+  color: var(--color-muted);
+}
+
+.profile__rows dd {
+  font-weight: 550;
+  text-align: right;
+}
+
+/* Внутри дашборда карточки блюд плотнее, профиль — строкой из четырёх колонок */
+.dashboard .meal-card {
+  padding: 8px 12px;
+}
+
+@media (min-width: 1024px) {
+  /* На десктопе время готовки уходит в подсказку, чтобы окно помещалось в экран */
+  .dashboard .meal-card__prep {
+    display: none;
+  }
+}
+
+.dashboard .meal-plan__list {
+  gap: 6px;
+}
+
+.dashboard__profile {
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.dashboard__profile .profile__rows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+}
+
+.dashboard__profile .profile__rows > div {
+  display: grid;
+  gap: 0;
+}
+
+.dashboard__profile .profile__rows dd {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .preview-sidebar {
+    display: flex;
+  }
+
+  .dashboard__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .daily-overview__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* На телефоне упрощаем: без дневника и профиля, чтобы текст оставался читаемым */
+  .dashboard__col > .mock-card,
+  .dashboard__profile {
+    display: none;
+  }
+
+  .app-window__url {
+    visibility: hidden;
+  }
+}
+
+/* ───────── Фрагменты в карточках возможностей ───────── */
+
+.frag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-content: start;
+  font-size: 0.8125rem;
+}
+
+.frag ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Неделя */
+.frag .frag-week__days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.frag-week__day {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-radius: 10px;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.frag-week__day.is-today {
+  background: var(--color-forest);
+  color: #fff;
+}
+
+.frag-week__dots {
+  display: flex;
+  gap: 3px;
+}
+
+.frag-week__dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-sage);
+}
+
+.frag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.frag-row__main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-forest);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frag-row__meta {
+  flex: none;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.frag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Ассистент */
+.frag-chat__q {
+  justify-self: end;
+  max-width: 85%;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-forest);
+  font-weight: 550;
+  text-align: right;
+}
+
+.frag-chat__a {
+  max-width: 92%;
+  padding: 8px 12px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--color-accent-wash);
+  color: var(--color-forest);
+  line-height: 1.45;
+}
+
+/* Покупки */
+.frag-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 5px;
+  color: #fff;
+}
+
+.is-done > .frag-check {
+  border-color: var(--color-green);
+  background: var(--color-green);
+}
+
+.is-done > .frag-row__main {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.frag-check svg {
+  stroke-width: 3.5;
+}
+
+/* Поиск */
+.frag-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--color-green);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-forest);
+}
+
+.frag-search svg {
+  color: var(--color-green);
+}
+
+/* Дневник */
+.frag-mark {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-sage-tint);
+  color: var(--color-green-hover);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* ───────── Экраны шагов («Как это работает») ───────── */
+
+.step-screen {
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.step-screen__body {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  font-size: 0.875rem;
+}
+
+.step-screen__title {
+  color: var(--color-forest);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.step-screen__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-forest);
+}
+
+.step-screen__option.is-on {
+  border-color: var(--color-green);
+  background: var(--color-sage-wash);
+}
+
+.step-screen__option.is-on > .frag-check {
+  border-color: var(--color-green);
+  background: var(--color-green);
+}
+
+.step-screen__answers {
+  display: flex;
+  gap: 8px;
+}
+
+.step-screen__answer {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-forest);
+  font-weight: 550;
+  text-align: center;
+}
+
+.step-screen__answer.is-on {
+  border-color: var(--color-green);
+  background: var(--color-green);
+  color: #fff;
+}
+
+/* Плотнее на десктопе */
+@media (min-width: 1024px) {
+  .dashboard__main {
+    gap: 12px;
+  }
+}
+
+/* В дашборде план — колонка без своей рамки: окно → карточка блюда, не глубже двух уровней */
+.dashboard .meal-plan {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Профиль в строке: колонки по ширине содержимого, без наложения длинных значений */
+@media (min-width: 1280px) {
+  .dashboard__profile .profile__rows {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}

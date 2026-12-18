@@ -1,0 +1,154 @@
+/* Футер продолжает тёмную секцию листа ожидания (#waitlist) — без шва между ними */
+.footer {
+  padding-bottom: var(--space-8);
+  background: var(--color-forest);
+  color: var(--on-forest);
+}
+
+.footer__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--gutter);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--on-forest-line);
+}
+
+.footer__brand {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.footer__desc {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.footer__disclaimer {
+  margin: 0;
+  color: var(--on-forest-accent);
+  font-size: 0.875rem;
+}
+
+.footer__title {
+  margin: 0 0 var(--space-1);
+  color: var(--on-forest-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.footer__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__link,
+.footer__pending {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+/* Слово в покое без подчёркивания; при наведении светлеет и под ним прорисовывается линия (transform, не фон) */
+.footer__link {
+  position: relative;
+  color: #fff;
+  transition: color var(--m-out, 120ms) var(--ease);
+}
+
+.footer__link::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 0.8em);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--m-out, 120ms) var(--ease);
+}
+
+.footer__link:hover,
+.footer__link:focus-visible {
+  color: var(--color-sage);
+  transition-duration: var(--m-in, 150ms);
+}
+
+.footer__link:hover::after,
+.footer__link:focus-visible::after {
+  transform: scaleX(1);
+  transition-duration: var(--m-in, 150ms);
+}
+
+.footer__pending {
+  gap: 0.35em;
+  color: var(--on-forest);
+}
+
+.footer__soon {
+  color: var(--on-forest-muted);
+  font-size: 0.8125rem;
+}
+
+.footer__soon::before {
+  content: '· ';
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-5);
+  color: var(--on-forest-muted);
+  font-size: 0.8125rem;
+}
+
+.footer__bottom p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .footer__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: 1 / span 5;
+  }
+
+  .footer__row > .footer__col:nth-of-type(1) {
+    grid-column: 6 / span 3;
+  }
+
+  .footer__row > .footer__col:last-child {
+    grid-column: 9 / span 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-6);
+  }
+}

@@ -1,0 +1,173 @@
+.waitlist {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.waitlist__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  margin: 0 0 2px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-tint);
+  color: var(--color-accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.waitlist__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent-ink);
+}
+
+.waitlist__label {
+  color: var(--color-forest);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.waitlist__row {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.waitlist__input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-border-strong);
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.waitlist__input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.waitlist__input:hover {
+  border-color: var(--color-muted);
+}
+
+.waitlist__input:focus-visible {
+  border-color: var(--color-green);
+}
+
+.waitlist__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.waitlist__input[readonly] {
+  background: var(--color-warm-white);
+}
+
+.waitlist__submit {
+  width: 100%;
+}
+
+.waitlist__error,
+.waitlist__status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.waitlist__error {
+  padding: var(--space-3) 14px;
+  border-radius: var(--space-3);
+  background: var(--color-error-tint);
+  color: var(--color-error-ink);
+}
+
+.waitlist__error svg,
+.waitlist__status svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.waitlist__status:empty {
+  display: none;
+}
+
+.waitlist__status--submitting {
+  padding: var(--space-3) 14px;
+  border-radius: var(--space-3);
+  background: var(--color-warm-white);
+  color: var(--color-body);
+}
+
+.waitlist__status--error {
+  padding: var(--space-3) 14px;
+  border-radius: var(--space-3);
+  background: var(--color-error-tint);
+  color: var(--color-error-ink);
+}
+
+.waitlist__status--unavailable {
+  padding: var(--space-3) 14px;
+  border-radius: var(--space-3);
+  background: var(--color-accent-tint);
+  color: var(--color-accent-ink);
+}
+
+.waitlist__hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted-strong);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.waitlist__hint a {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.waitlist__status--success {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-sage-tint);
+  color: var(--color-green-hover);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.waitlist__status--success svg {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* При reduced-motion глобальное правило останавливает анимации; спиннер — индикатор состояния,
+   поэтому он не замирает, а медленно вращается (!important перекрывает глобальный сброс) */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

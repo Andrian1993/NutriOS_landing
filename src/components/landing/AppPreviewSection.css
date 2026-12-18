@@ -1,0 +1,15 @@
+.app-preview__disclaimer {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: 26rem;
+  margin: 0;
+  color: var(--on-forest);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Окно приложения — высокий визуал: нижний отступ секции чуть меньше, чтобы окно целиком помещалось в экран */
+#app-preview {
+  --padb: 48px;
+}

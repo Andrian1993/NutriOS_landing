@@ -1,0 +1,59 @@
+/*
+ * Последняя секция <main>, тёмная; футер ниже продолжает тот же фон.
+ * Ровно экран: при переходе к #waitlist форма занимает весь экран, предыдущая секция не выглядывает сверху.
+ */
+.final-cta {
+  min-height: 100svh;
+  padding-block: var(--padt) var(--space-10);
+  background: var(--color-forest);
+  color: var(--on-forest);
+}
+
+.final-cta__inner {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Типографский финал: заголовок крупнее h2, во всю ширину контейнера */
+.final-cta__title {
+  max-width: 20ch;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 1rem + 3.6vw, 4.25rem);
+  font-weight: var(--fw-display);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.final-cta__copy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.final-cta__desc,
+.final-cta__helper {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--on-forest);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+}
+
+.final-cta__helper {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.final-cta__form {
+  padding: var(--space-7);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media (max-width: 479px) {
+  .final-cta__form {
+    padding: var(--space-5);
+  }
+}

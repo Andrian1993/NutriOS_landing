@@ -1,0 +1,74 @@
+/*
+ * Одна пара кнопок на всю страницу: основная (зелёная заливка) и вторичная (тональная, шалфей).
+ * Подъём на 1px при наведении и нажатие (1px вниз, scale .985) делает слой движения
+ * (public/assets/motion/motion.css) — здесь transform и transition для .btn не задаём.
+ */
+.btn {
+  --btn-h: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+.btn--sm {
+  --btn-h: 44px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+.btn--lg {
+  --btn-h: 52px;
+  padding: 0 26px;
+}
+
+.btn--primary {
+  background: var(--color-green);
+  color: #fff;
+}
+
+.btn--secondary {
+  background: var(--color-sage-tint);
+  color: var(--color-forest);
+}
+
+html:not([data-motion='off']) .btn--secondary:hover {
+  border-color: transparent;
+  background: var(--color-sage-light);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Во время отправки кнопка сохраняет полный контраст: состояние показывает спиннер */
+[aria-busy='true'] .btn:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
+@media (max-width: 400px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}

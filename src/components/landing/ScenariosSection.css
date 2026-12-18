@@ -1,0 +1,54 @@
+.scenarios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10) var(--gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scenario {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.scenario__photo {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-3);
+}
+
+.scenario__title {
+  margin: 0;
+  color: var(--color-forest);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.scenario__desc {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--color-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .scenarios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .scenario__photo {
+    aspect-ratio: 1;
+  }
+
+  .scenario__title {
+    font-size: 1.125rem;
+  }
+}

@@ -1,0 +1,148 @@
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import './tokens.css';
+@import './components.css';
+@import './utilities.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Фиксированный хедер не перекрывает элементы, получившие фокус с клавиатуры */
+  scroll-padding-top: var(--header-h);
+  /* Подсветка тапа — едва заметный тон бренда вместо серой плашки по умолчанию */
+  -webkit-tap-highlight-color: rgb(30 107 71 / 0.12);
+}
+
+/* Мышь/трекпад: без «резинового» отскока страницы. На тач-экранах остаётся pull-to-refresh */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-warm-white);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  hyphens: manual;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Без задержки двойного тапа (зума) на элементах управления */
+a,
+button,
+input,
+label {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-sage-tint);
+  color: var(--color-forest);
+}
+
+/* Видимый фокус для клавиатуры: 2px в цвете действия, на тёмных фонах — светлый шалфей */
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+.section--forest :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--color-sage);
+}
+
+/* Программно фокусируемые контейнеры (main, секции после перехода по якорю, сообщение формы) — без рамки:
+   они не интерактивны, фокус на них только задаёт точку продолжения навигации с клавиатуры */
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+/* Секция начинается с отступа 120px (--padt), поэтому якорь ведёт ровно на её верх:
+   хедер ложится на верхний отступ, заголовок остаётся в 48px под ним */
+section[id] {
+  scroll-margin-top: calc(-1 * var(--header-h));
+}
+
+/* Кнопка паузы диаграммы видна, когда на неё приходит фокус с клавиатуры */
+.dg-pause:focus-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ссылка «перейти к содержанию» */
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--color-forest);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,227 @@
+/* Общие компоненты раскладки: контейнер, секция-экран, заголовки, логотип, бейдж, карточки */
+
+.container {
+  width: min(100% - 2 * var(--pad-x), var(--container-max));
+  margin-inline: auto;
+}
+
+/* ───────── Секции ─────────
+ * Каждая секция занимает один или два экрана (--h: 1 | 2) на десктопе.
+ * Заголовок h2 идёт первым и прижат к верху (--padt), контент не центрируется по вертикали.
+ * На узких и невысоких экранах секция растёт вместе с содержимым, чтобы ничего не наезжало.
+ */
+.section {
+  position: relative;
+  min-height: calc(var(--h, 1) * 100svh);
+  padding-block: var(--padt) var(--padb);
+}
+
+@media (max-width: 639px) {
+  .section {
+    min-height: calc(var(--hm, var(--h, 1)) * 100svh);
+  }
+}
+
+.section--warm {
+  background: var(--color-warm-white);
+}
+
+.section--surface {
+  background: var(--color-surface);
+}
+
+.section--forest {
+  background: var(--color-forest);
+  color: #fff;
+}
+
+/* ───────── Заголовки секций ───────── */
+
+.section-heading {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  margin-bottom: var(--space-10);
+}
+
+.section-heading__title {
+  margin: 0;
+  color: var(--color-forest);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-display);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-heading__desc {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--color-body);
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.section-heading--light .section-heading__title {
+  color: #fff;
+}
+
+.section-heading--light .section-heading__desc {
+  color: var(--on-forest);
+}
+
+/* Моноширинная служебная строка: факты, метки концепта, номера шагов */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ───────── Логотип ───────── */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-forest);
+}
+
+.logo--light {
+  color: #fff;
+}
+
+.logo__mark {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--color-green);
+  color: #fff;
+}
+
+.logo__word {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* ───────── Бейдж «концепт» ───────── */
+
+.concept-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-tint);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ───────── Окно приложения (рамка для концептов интерфейса) ───────── */
+
+.app-window {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-warm-white);
+  color: var(--color-forest);
+  box-shadow: var(--shadow-lg);
+  /* Время, количества и прогресс в моках стоят столбиком — цифры одной ширины */
+  font-variant-numeric: tabular-nums;
+}
+
+.app-window__chrome {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.app-window__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.app-window__dots > span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.app-window__url {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ───────── Фотографии ───────── */
+
+.photo {
+  display: block;
+  overflow: clip;
+  margin: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-sage-tint);
+}
+
+.photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ───────── Разделение на две колонки ─────────
+ * Одна линия раздела на всю страницу: текст на колонках 1–5, визуал на 6–12 (x 623 при 1440).
+ * Обе колонки прижаты к верху; на узких экранах текст идёт первым.
+ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-10) var(--gutter);
+}
+
+.split__text,
+.split__media {
+  min-width: 0;
+}
+
+.split__text > .section-heading {
+  margin-bottom: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .split__text {
+    grid-column: 1 / span 5;
+  }
+
+  .split__media {
+    grid-column: 6 / -1;
+  }
+}

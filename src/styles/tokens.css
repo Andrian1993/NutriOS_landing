@@ -1,0 +1,153 @@
+/*
+ * Дизайн-токены NutriOS (обновлённый дизайн, декабрь 2026).
+ * Имена переменных сохранены — меняются значения. Контраст указан для текстовых пар.
+ */
+:root {
+  /* Палитра */
+  --color-forest: #13201a; /* «чернила»: заголовки, тёмные секции, тёмные кнопки */
+  --color-green: #1e6b47; /* основной бренд-цвет: акцентные кнопки, иконки, eyebrow. 6.6:1 с белым */
+  --color-green-hover: #134a30;
+  --color-warm-white: #f4f6f2; /* фон страницы */
+  --color-surface: #ffffff;
+  --color-text: #13201a;
+  --color-body: #3f4e46; /* основной вторичный текст, 9:1 на белом */
+  --color-muted: #47544c; /* 7.9:1 на белом, 7.3:1 на warm-white */
+  --color-muted-strong: #47544c;
+  --color-border: #dde3dc;
+  --color-border-strong: #c9d2c8;
+  --color-border-soft: #eef1ed;
+  --color-dashed: #b7c3b9; /* только декоративные рамки */
+
+  /* Зелёные оттенки */
+  --color-sage: #8fd3ae; /* светлый акцент на тёмном фоне, 9:1 на forest */
+  --color-sage-light: #cfe8d9;
+  --color-sage-tint: #e2eee6;
+  --color-sage-wash: #f1f7f3;
+  --color-arrow: #8fa095; /* только декоративные стрелки */
+
+  /* Тёплый акцент */
+  --color-warm-accent: #e07a2f; /* кольцо фокуса */
+  --color-accent-tint: #fcebdd;
+  --color-accent-wash: #fff4ea;
+  --color-accent-ink: #7a3c10; /* 7.3:1 на accent-tint */
+  --color-accent-note: #5a4536; /* 8:1 на accent-wash */
+
+  /* Ошибки */
+  --color-error: #b3261e; /* рамка поля */
+  --color-error-ink: #8c1d18; /* 8:1 на error-tint */
+  --color-error-tint: #fdecea;
+
+  /* Текст на тёмном фоне */
+  --on-forest: #c9d6cd; /* 11:1 на forest */
+  --on-forest-muted: #9db0a4; /* 7:1 на forest */
+  --on-forest-line: #2c3a33;
+  --on-forest-accent: #f2b48a;
+  --on-green: #e2eee6; /* 5.5:1 на green */
+
+  /* Типографика */
+  --font-sans: 'Geist Variable', Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fs-h1: clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --fw-display: 560;
+  --tracking-display: -0.045em;
+  --fs-h3: 1.25rem;
+  --fs-h3-sm: 1.1875rem;
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);
+
+  /* Отступы (шкала 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Формы */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-card: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(19 32 26 / 0.05);
+  --shadow-md: 0 8px 24px -12px rgb(19 32 26 / 0.18), 0 2px 6px rgb(19 32 26 / 0.04);
+  --shadow-lg: 0 30px 60px -30px rgb(19 32 26 / 0.28);
+  --shadow-xl: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+
+  /* Раскладка */
+  --header-h: 72px;
+  --container-max: 1280px;
+  --pad-x: 24px; /* поле сбоку: 24 на телефоне, 48 на планшете, 80 на широком экране */
+  --gutter: 24px;
+  /* Секция = один или два экрана; заголовок начинается на 120px от верха секции (48px под хедером) */
+  --padt: 120px;
+  --padb: 72px;
+
+  /* Движение */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+
+  /*
+   * Алиасы для слоя движения, моментов и диаграмм из скилла design-taste-frontend
+   * (public/assets/motion, moments, diagrams). Они читают эти имена — значения берутся из палитры выше.
+   */
+  --bg: var(--color-warm-white);
+  --ink: var(--color-forest);
+  --card: var(--color-surface);
+  --muted: var(--color-muted);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --accent: var(--color-green);
+  --accent-ink: #fff;
+  --action: var(--color-green);
+  --action-ink: #fff;
+  --font-text: var(--font-sans);
+  --display-weight: var(--fw-display);
+  --display-tracking: var(--tracking-display);
+  --t-h2: var(--fs-h2);
+  --t-lead: var(--fs-lead);
+  --s-2: 8px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --r-sm: var(--radius-sm);
+  --r-md: var(--radius-md);
+  --r-btn: var(--radius-pill);
+  --nav-h: var(--header-h);
+  --ground-bg: var(--color-sage-wash);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --pad-x: 48px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --pad-x: 80px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --padt: 96px;
+    --padb: 56px;
+    --gutter: 12px;
+  }
+}

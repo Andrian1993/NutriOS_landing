@@ -1,0 +1,116 @@
+/*
+ * Первый экран: ровно экран вместе с хедером. Копия на колонках 1–5, окно приложения на 6–12.
+ * Появление при загрузке — в слое движения (data-enter), своей анимации здесь нет.
+ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-h) + 40px) 40px;
+  background: var(--color-warm-white);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: var(--space-12) var(--gutter);
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  color: var(--color-green);
+}
+
+.hero__title {
+  margin: 0;
+  color: var(--color-forest);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.hero__title-accent {
+  color: var(--color-green);
+}
+
+.hero__desc {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-body);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  color: var(--color-forest);
+  list-style: none;
+}
+
+.hero__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__facts li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.hero__note {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.hero__window {
+  min-width: 0;
+}
+
+@media (max-width: 479px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Десктоп: копия на 5 колонках, окно на 7 (линия раздела x 623 при 1440) */
+@media (min-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .hero__copy {
+    grid-column: 1 / span 5;
+  }
+
+  .hero__window {
+    grid-column: 6 / -1;
+  }
+}

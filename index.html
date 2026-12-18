@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-motion="" data-radius="soft" data-buttons="tonal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriOS — персональная ОС для питания</title>
+    <meta
+      name="description"
+      content="NutriOS помогает выстроить повседневное питание вокруг ваших целей, предпочтений и жизни. Велнес и просвещение о питании — не медицинский сервис. Запишитесь в лист ожидания."
+    />
+    <meta name="theme-color" content="#F4F6F2" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta property="og:title" content="NutriOS — питание лучше, догадок меньше" />
+    <meta
+      property="og:description"
+      content="Персональная ОС для питания: планирование, привычки и просвещение о еде в одном месте."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Слой движения и диаграммы из скилла design-taste-frontend (public/assets) -->
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <!-- Модули рантайма (useKitRuntime) скачиваются параллельно с бандлом, а не после первого рендера React -->
+    <link rel="modulepreload" href="/assets/motion/motion.js" />
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+    <link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js" />
+    <!-- Диаграмма — в третьей секции: её стили не блокируют первую отрисовку -->
+    <link rel="preload" as="style" href="/assets/diagrams/diagram.css" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="/assets/diagrams/diagram.css" /></noscript>
+    <!-- Hero ждёт слой движения не дольше 700 мс; моменты показывают итог через 2.5 с, если скрипт не пришёл -->
+    <script>
+      document.documentElement.classList.add('m-enter', 'mo-js')
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700)
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500)
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>
