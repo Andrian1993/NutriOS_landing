@@ -29,3 +29,4 @@ public/.taste-skill/
 
 # Установленные скиллы агента (восстанавливаются по skills-lock.json)
 .claude/skills/
+.vercel
